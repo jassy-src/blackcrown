@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Black Crown</title>
+  <style>
+    :root {
+      --bg-1: #050505;
+      --bg-2: #121212;
+      --panel: #101010;
+      --gold: #ffd54a;
+      --gold-2: #d4af37;
+      --ink: #111;
+      --text: #fff7d3;
+      --muted: #f6e2a2;
+      --danger: #ff5d5d;
+      --ok: #66e39d;
+      --line: #8f7122;
+      --chip: #1b1b1b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+      background: radial-gradient(circle at top right, #232323 0%, var(--bg-1) 38%, #000 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .app {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 18px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .panel {
+      border: 2px solid var(--gold-2);
+      border-radius: 14px;
+      background: linear-gradient(160deg, rgba(20,20,20,.96), rgba(8,8,8,.96));
+      box-shadow: 0 0 0 1px rgba(255,213,74,.16), 0 8px 26px rgba(0,0,0,.5);
+      padding: 16px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: .9px;
+      font-size: clamp(1.4rem, 2.5vw, 2.15rem);
+      font-family: 'Playfair Display', 'Georgia', serif;
+      font-weight: 700;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3), 0 0 20px rgba(255,213,74,0.2);
+    }
+
+    .sub {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .chips {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--chip);
+      color: var(--gold);
+      padding: 6px 12px;
+      font-weight: 700;
+      font-size: .87rem;
+    }
+
+    .nav-grid {
+      margin-top: 14px;
+      display: grid;
+      gap: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    }
+
+    .tab {
+      width: 100%;
+      border: 2px solid #2d2204;
+      border-radius: 11px;
+      padding: 12px 10px;
+      cursor: pointer;
+      background: linear-gradient(180deg, #ffe073 0%, var(--gold) 100%);
+      color: var(--ink);
+      font-weight: 900;
+      font-size: .95rem;
+      text-transform: uppercase;
+      transition: .15s ease;
+    }
+
+    .tab:hover,
+    .tab.active {
+      transform: translateY(-1px) scale(1.01);
+      filter: brightness(1.06);
+      box-shadow: 0 6px 20px rgba(212,175,55,.35);
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      color: var(--gold);
+      font-size: 1.3rem;
+    }
+
+    h3 {
+      margin: 12px 0 8px;
+      color: #ffe89c;
+      font-size: 1.02rem;
+    }
+
+    .content ul,
+    .content ol {
+      margin: 6px 0;
+      padding-left: 22px;
+      line-height: 1.45;
+    }
+
+    .content li { margin: 2px 0; }
+
+    .danger { color: var(--danger); font-weight: 800; }
+    .ok { color: var(--ok); font-weight: 800; }
+
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+    }
+
+    details {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #0f0f0f;
+      padding: 8px 10px;
+    }
+
+    summary {
+      list-style: none;
+      cursor: pointer;
+      color: var(--gold);
+      font-weight: 900;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    .answer { margin-top: 8px; color: #fff2c5; }
+
+    .split {
+      display: grid;
+      gap: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+
+    .box {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+      background: #0d0d0d;
+    }
+
+    .footer-note {
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+      margin-top: 12px;
+      color: #ffe8a3;
+      font-size: .92rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="panel hero">
+      <h1>👑 Black Crown</h1>
+      <p class="sub">Order. Family. Money. City rules first — Black Crown standards are stricter.</p>
+      <div class="chips">
+        <span class="chip">Main Radio: 170</span>
+        <span class="chip">Fear RP: 7s</span>
+        <span class="chip">Interaction Before Kill: 60s</span>
+        <span class="chip">Get Out & Fight Chase: 5 mins</span>
+      </div>
+      <div id="tabs" class="nav-grid"></div>
+    </section>
+
+    <section class="panel content" id="content" aria-live="polite"></section>
+
+    <section class="panel">
+      <h2>⚡ Quick “Can I Do This?”</h2>
+      <div id="questions" class="q-grid"></div>
+      <p class="footer-note"><strong>Not sure?</strong> Ask leadership first. No screenshot = no credit on weekly deposits.</p>
+    </section>
+  </main>
+
+  <script>
+    const sections = {
+      "Core Rules": `
+        <h2>🚫 Zero Tolerance + RP Rules</h2>
+        <div class="split">
+          <div class="box">
+            <h3>Respect + Fair Play</h3>
+            <ul>
+              <li>No racism/sexist/homophobic/transphobic slurs.</li>
+              <li>No disrespectful names toward women.</li>
+              <li>No server dissing or player disrespect.</li>
+              <li>No hacks/mod menus/glitch abuse/exploit abuse.</li>
+              <li>No real-money selling of in-game items.</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h3>Combat + Scene Conduct</h3>
+            <ul>
+              <li>Minimum <strong>60s interaction</strong> before kill in normal RP.</li>
+              <li><strong>7s Fear RP</strong> minimum in robbery/initiation scenes.</li>
+              <li>RDM forbidden. VDM forbidden.</li>
+              <li>Main roads/highways: no offensive shootouts.</li>
+              <li>NLR applies after death: no memory, no revenge, no instant return.</li>
+            </ul>
+          </div>
+        </div>
+      `,
+
+      "New to the City": `
+        <h2>🆕 New to the City — Quick Cheat Sheet</h2>
+        <p><strong>Use this first if you're new.</strong> Follow these steps in order every time you join.</p>
+        <ol>
+          <li><strong>Set voice first:</strong> Press <strong>Esc</strong> → top-right <strong>Settings</strong> wheel → <strong>Voice Chat</strong>. Set the correct microphone input and turn <strong>mic volume, mic sensitivity, and voice chat volume all the way up</strong>.</li>
+          <li><strong>Open command line:</strong> Press <strong>T</strong> to open chat/command input.</li>
+          <li><strong>Get essentials:</strong> Type <code>/kitfac</code> (K-I-T-F-A-C). This gives your radio and phone (mandatory tools).</li>
+          <li><strong>Set clothes:</strong> Use <code>/cloth</code> or <code>/clothes</code>.</li>
+          <li><strong>Join radio every login:</strong> Esc → Organization Panel → Radio at the bottom → Enter. it should place you into radio frequency 170.</li>
+          <li><strong>How to switch radio manually:</strong> Open inventory (accent/backtick key <code>&#96;</code>, under Esc), right-click radio, enter <strong>170</strong>, press Enter.</li>
+          <li><strong>Radio talk key:</strong> Use <strong>Left Alt</strong> to transmit. You are required to stay on radio while in server activity.</li>
+          <li><strong>Dailies are mandatory:</strong> Complete dailies at least <strong>4 out of 7 days</strong> each week to support activity and gang economy.</li>
+          <li><strong>Lost and need compound?</strong> Esc → Organization Panel → Location → Mark. Open map to follow the marker.</li>
+          <li><strong>Wear colors:</strong> Default gang colors are black + yellow/gold during gang activity. Event exceptions only (pool party, wedding, strip club, etc.). Looking like another gang can get you treated like one.</li>
+        </ol>
+        <h3>Starter Safety Reminders</h3>
+        <ul>
+          <li>No disrespect toward women (no objectifying slurs).</li>
+          <li>No homophobic/transphobic slurs or ridicule.</li>
+          <li>No VDM (do not hit people with cars intentionally).</li>
+          <li>No AR/AK use south of prison. Start with pistols until you understand weapon rules.</li>
+        </ul>
+      `,
+      "Operations System": `
+        <h2>📘 Operations & Responsibility System</h2>
+        <p>Black Crown is not freelancing. Everyone contributes. Everyone is accountable.</p>
+        <h3>Core Idea</h3>
+        <ol>
+          <li><strong>Responsibility:</strong> what you manage.</li>
+          <li><strong>Relationship:</strong> which gang you handle.</li>
+          <li><strong>Weekly Quota:</strong> what you deposit.</li>
+          <li><strong>Weekly Update:</strong> proof + status update.</li>
+        </ol>
+        <h3>Mandatory Weekly Steps</h3>
+        <ol>
+          <li>Touch base with your contact gang.</li>
+          <li>Deposit quota into gang safe.</li>
+          <li>Screenshot deposit.</li>
+          <li>Post screenshot in Discord.</li>
+          <li>Update <strong>Jasmine</strong> (gang, contact, status, issues/risks).</li>
+        </ol>
+        <p class="danger">If you don’t update, leadership assumes nothing was done.</p>
+      `,
+      "Weekly Quotas": `
+        <h2>📦 Weekly Deposit Quotas (Minimums)</h2>
+        <div class="split">
+          <div class="box">
+            <h3>🔫 Guns</h3>
+            <ul><li>10x FN pistols / week</li><li>10x ARs (any type) / week</li></ul>
+          </div>
+          <div class="box">
+            <h3>🔫 Ammo</h3>
+            <ul><li>300 pistol rounds / week</li><li>300 SMG rounds / week</li><li>300 AR rounds / week</li></ul>
+          </div>
+          <div class="box">
+            <h3>🧰 Paraphernalia</h3>
+            <ul><li>~200 items / week</li></ul>
+          </div>
+          <div class="box">
+            <h3>💉 Adrenaline</h3>
+            <ul><li>25 adrenaline / week</li></ul>
+          </div>
+        </div>
+        <p><strong>Proof Rule:</strong> Deposit to gang safe + screenshot + Discord post. <span class="danger">No screenshot = no credit.</span></p>
+      `,
+      "Assignments": `
+        <h2>🧑‍💼 Assigned Responsibilities</h2>
+        <div class="split">
+          <div class="box"><h3>Guns</h3><p>Sid Jones, Jay Cray, Bill Clint, Moazz, Raxy Flick, Malik Brown, Malik Hutton, Montay Jefferson</p></div>
+          <div class="box"><h3>Ammo</h3><p>Stew Jhonson, Peyton Anderson, D-Money</p></div>
+          <div class="box"><h3>Adrenaline</h3><p>G (JII)</p></div>
+          <div class="box"><h3>Meth + Recruiting</h3><p>Michael Clayton</p></div>
+          <div class="box"><h3>Recruiting</h3><p>Philly Bills</p></div>
+          <div class="box"><h3>Lockpicks</h3><p>Michael Juarez, Moe Badman</p></div>
+          <div class="box"><h3>Chop Shop</h3><p>Bii Leanartd, Mohammed Abbas</p></div>
+          <div class="box"><h3>Cocaine</h3><p>Geo James, Ducci Jones</p></div>
+          <div class="box"><h3>Money Wash</h3><p>John Black</p></div>
+          <div class="box"><h3>Domination Matches</h3><p>Bobby Jones, Schofield Real, Leon Simmons, Ty Miu</p></div>
+          <div class="box"><h3>Bank Heists</h3><p>Luhh Kain, Loxy Xelo, Jimmy White, Sosa, Too Fly, Thazzix Morris, Benn Doverr, Kinger Jackson, Jayden White</p></div>
+          <div class="box"><h3>Leadership Ops + Discord Alignment</h3><p>Jasmine Wilson (Leader 02, enforcement, tracking, accountability)</p></div>
+        </div>
+      `,
+      "Allies": `
+        <h2>🤝 Allies</h2>
+        <h3>Current Allied Groups</h3>
+        <ul>
+          <li>Blue Angels | Postal: 8185 | Joints </li>
+          <li>Steel Cartel | Postal: 5018 | Ammo</li>
+          <li>Slaughter Gang | Postal: 9274 | Chop shop </li>
+          <li>Redlight MC | Post: 9289 | Guns</li>
+          <li>YLN | Postal: 9105 | Money cleaners (10% is taken from what they clean)</li>
+          <li>ShooterDevsOfficial (SDO) | Post: 10066 | Meth</li>
+        </ul>
+        <h3>Ally Conduct Rules</h3>
+        <ul>
+          <li>Respect all allies at all times.</li>
+          <li>Never shoot or rob allied members.</li>
+          <li>Communicate with allies before joint operations.</li>
+        </ul>
+        <h3>Ally Protocol</h3>
+        <ul>
+          <li>Always identify yourself as Black Crown.</li>
+          <li>Offer assistance to allies when needed.</li>
+          <li>Sell joints $5k each to allies.</li>
+          <li>Coordinate leadership for major operations.</li>
+          <li>Report any issues with allies to leadership.</li>
+        </ul>
+      `,
+      "Chain of Command": `
+        <h2>🏆 Chain of Command</h2>
+        <h3>Leadership Hierarchy</h3>
+        <ol>
+          <li>Leader 00 = 23200 | Peanut Samuel</li>
+          <li>Leader 01 = 19601 | kdd woods</li>
+          <li>Leader 02 | 30199 | Jasmine Wilson</li>
+          <li>Leader 03 = 15658 | Michael Clayton</li>
+          <li>General Manager | Jack Linbell</li>
+          <li>Farm Manager</li>
+          <li>Floor Manager</li>
+          <li>Recruitment Manager</li>
+          <li>Supervisor</li>
+          <li>Recruiter</li>
+          <li>Elite</li>
+          <li>Verified Member</li>
+          <li>Member</li>
+          <li>Newbie</li>
+        </ol>
+        <p class="ok">Always follow the chain of command. Report issues to your immediate supervisor first.</p>
+      `,
+      "Leadership Authority": `
+        <h2>👑 Leadership & KOS Authority</h2>
+        <p>Leadership roles handle handcuffs, high-level negotiations, KOS decisions, and gang-to-gang disputes.</p>
+        <h3>Leadership</h3>
+        <ul>
+          <li>Peanut</li>
+          <li>KD Woods</li>
+          <li>Jasmine Wilson</li>
+          <li>Michael Clayton</li>
+        </ul>
+        <h3>Only Leadership Can Authorize</h3>
+        <ul>
+          <li>Kill-on-Sight (KOS)</li>
+          <li>Gang-wide retaliation</li>
+          <li>Major alliance changes</li>
+        </ul>
+        <p class="danger">Acting without approval = punishment.</p>
+      `,
+      "Punishments": `
+        <h2>⚠️ Final Rule & Punishments</h2>
+        <ul>
+          <li>Miss quota</li>
+          <li>Do not update Jasmine</li>
+          <li>No proof screenshot</li>
+          <li>Damage alliances on purpose</li>
+          <li>Freelance deals</li>
+          <li>Bring heat to the gang</li>
+        </ul>
+        <p>Leadership assumes you do not care about the gang — and the gang moves accordingly.</p>
+        <p class="ok">Black Crown rewards effort.</p>
+        <p class="danger">Black Crown removes dead weight.</p>
+      `
+    };
+
+    const quickQuestions = [
+      ["Can I shoot immediately after stopping someone?", "No. You need valid RP interaction (60 seconds), and in initiation/robbery give at least 7 seconds Fear RP."],
+      ["Can we do get out & fight immediately?", "No. Minimum chase is 5 minutes before get out/fight."],
+      ["Can I use AR south of prison?", "No, unless in domination match, active bank heist, or active PD shootout."],
+      ["Can I rob beginners/EMS/on-duty mechanics?", "No."],
+      ["I am new — what command gets starter gear?", "Press T, then use /kitfac to receive core starter items like radio and phone."],
+      ["What radio should I use?", "170 for Black Crown. If dead comms, check if you were put into 171."],
+      ["What counts for weekly credit?", "Deposit in gang safe + screenshot + Discord post. No screenshot means no credit."],
+      ["Who do I update for weekly status?", "Update Jasmine with gang name, contact name, relationship status, and any issues/risks."],
+      ["Who can approve KOS?", "Leadership only: Peanut, KD Woods, Jasmine Wilson, and Michael Clayton."],
+      ["I am unsure about the situation.", "Stop and ask leadership first before acting."],
+    ];
+
+    const tabsRoot = document.getElementById("tabs");
+    const contentRoot = document.getElementById("content");
+    const questionsRoot = document.getElementById("questions");
+
+    const names = Object.keys(sections);
+
+    names.forEach((name, index) => {
+      const button = document.createElement("button");
+      button.className = "tab" + (index === 0 ? " active" : "");
+      button.textContent = name;
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((tab) => tab.classList.remove("active"));
+        button.classList.add("active");
+        contentRoot.innerHTML = sections[name];
+      });
+      tabsRoot.appendChild(button);
+    });
+
+    contentRoot.innerHTML = sections[names[0]];
+
+    quickQuestions.forEach(([question, answer]) => {
+      const details = document.createElement("details");
+      const summary = document.createElement("summary");
+      summary.textContent = question;
+      const body = document.createElement("div");
+      body.className = "answer";
+      body.textContent = answer;
+      details.appendChild(summary);
+      details.appendChild(body);
+      questionsRoot.appendChild(details);
+    });
+  </script>
+</body>
+</html>
